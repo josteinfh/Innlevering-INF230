@@ -1,0 +1,393 @@
+@prefix : <https://www.oppgaveB_ontology.com/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+################################
+# Header
+################################
+
+<https://www.oppgaveB_ontology.com/>
+    a owl:Ontology ;
+    rdfs:label "Ontologi for energiproduksjon"@no ;
+    rdfs:comment "En ontologi som har som formål å beskrive energiproduksjon fra ulike kilder"@no .
+
+##################################
+# Overordnede Klasser
+##################################
+
+# KRAV 2: Minst én obligatorisk DatatypeProperty for hver klasse (via rdfs:subClassOf-restriksjoner)
+# KRAV 5: Kraftverk har en unik identifikator definert via owl:hasKey
+
+:Kraftverk a owl:Class ;
+    rdfs:label "Kraftverk"@no ;
+    owl:hasKey ( :identifikator ) ; # KRAV 5: Unik nøkkel for kraftverk
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty :identifikator ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] .
+
+:Måling a owl:Class ;
+    rdfs:label "Måling"@no ;
+    rdfs:subClassOf 
+        [
+            a owl:Restriction ;
+            owl:onProperty :målt_verdi ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange xsd:decimal
+        ] ,
+        # KRAV 3: Obligatorisk relasjon som Subject (Hver Måling MÅ tilhøre et Kraftverk)
+        [
+            a owl:Restriction ;
+            owl:onProperty :tilhører_kraftverk ;
+            owl:someValuesFrom :Kraftverk
+        ] .
+
+:Lokasjon a owl:Class ;
+    rdfs:label "Lokasjon"@no ;
+    rdfs:subClassOf 
+        [
+            a owl:Restriction ;
+            owl:onProperty :lokasjonsnavn ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange xsd:string
+        ] ,
+        # KRAV 4: Obligatorisk relasjon som Object (Hver Lokasjon MÅ mottas i en 'er_lokasjon_for'-relasjon fra et Kraftverk)
+        [
+            a owl:Restriction ;
+            owl:onProperty :er_lokasjon_for ;
+            owl:someValuesFrom :Kraftverk
+        ] .
+
+:Energikilde a owl:Class ;
+    rdfs:label "Energikilde"@no ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty :kildenavn ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] .
+
+:Måleenhet a owl:Class ;
+    rdfs:label "Måleenhet"@no ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty :omregning_Wh ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:integer
+    ] .
+
+:Tidsperiode a owl:Class ;
+    rdfs:label "Tidsperiode"@no ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty :starttidspunkt ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:dateTime
+    ] .
+
+##################################
+# Subklasser Energikilde 
+##################################
+
+:Vann a owl:Class ;
+    rdfs:subClassOf :Energikilde ;
+    rdfs:label "Vann"@no .
+
+:Vind a owl:Class ;
+    rdfs:subClassOf :Energikilde ;
+    rdfs:label "Vind"@no .
+
+#####################################
+# Subklasser Kraftverk
+####################################
+
+:Vannkraftverk a owl:Class ;
+    rdfs:subClassOf :Kraftverk ,
+        [ a owl:Restriction ;
+          owl:onProperty :har_energikilde ;
+          owl:someValuesFrom :Vann ] ;
+    rdfs:label "Vannkraftverk"@no ;
+    skos:definition "Et kraftverk som produserer kraft fra vann"@no .
+
+:Vindkraftverk a owl:Class ;
+    rdfs:subClassOf :Kraftverk ,
+        [ a owl:Restriction ;
+          owl:onProperty :har_energikilde ;
+          owl:someValuesFrom :Vind ] ;
+    rdfs:label "Vindkraftverk"@no ;
+    skos:definition "Et kraftverk som produserer kraft fra vind"@no .
+
+:Underpresterende_kraftverk a owl:Class ;
+    rdfs:subClassOf :Kraftverk ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Kraftverk
+            [ a owl:Restriction ;
+              owl:onProperty :har_måling ;
+              owl:someValuesFrom :negativt_avvik_residual ]
+        )
+    ] ;
+    rdfs:label "Underpresterende kraftverk"@no ;
+    skos:definition "Et kraftverk som produserer vesentlig mindre kraft enn forventet"@no .
+
+:Overpresterende_kraftverk a owl:Class ;
+    rdfs:subClassOf :Kraftverk ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            :Kraftverk
+            [ a owl:Restriction ;
+              owl:onProperty :har_måling ;
+              owl:someValuesFrom :positivt_avvik_residual ]
+        )
+    ] ;
+    rdfs:label "Overpresterende kraftverk"@no ;
+    skos:definition "Et kraftverk som produserer vesentlig mer kraft enn forventet"@no .
+
+##################################
+# Subklasser lokasjon
+##################################
+
+:Nord a owl:Class ;
+    rdfs:subClassOf :Lokasjon ;
+    rdfs:label "Nord"@no ;
+    skos:definition "En lokasjon i Nord-Norge."@no .
+
+:Sør a owl:Class ;
+    rdfs:subClassOf :Lokasjon ;
+    rdfs:label "Sør"@no ;
+    skos:definition "En lokasjon i Sør-Norge."@no .
+
+##################################
+# Subklasser måling
+##################################
+
+:empirisk_måling a owl:Class ;
+    rdfs:subClassOf :Måling ;
+    rdfs:label "Empirisk måling"@no ;
+    skos:definition "Måling fra et fysisk måleinstrument"@no .
+
+:forventet_måling a owl:Class ;
+    rdfs:subClassOf :Måling ;
+    rdfs:label "Forventet måling"@no ;
+    skos:definition "En estimert måling basert på historisk statistikk"@no .
+
+:residual_måling a owl:Class ;
+    rdfs:subClassOf :Måling ;
+    rdfs:label "Residual måling"@no ;
+    skos:definition "En måling konstruert som forskjellen mellom empirisk og forventet måling"@no .
+
+# Empirisk måling subklasser
+:gyldig_empirisk a owl:Class ;
+    rdfs:subClassOf :empirisk_måling ,
+        [ a owl:Restriction ;
+          owl:onProperty :er_gyldig ;
+          owl:hasValue "true"^^xsd:boolean ] ;
+    rdfs:label "Gyldig empirisk måling"@no .
+
+:ugyldig_empirisk a owl:Class ;
+    rdfs:subClassOf :empirisk_måling ,
+        [ a owl:Restriction ;
+          owl:onProperty :er_gyldig ;
+          owl:hasValue "false"^^xsd:boolean ] ;
+    rdfs:label "Ugyldig empirisk måling"@no .
+
+# Residual subklasser
+:gyldig_residual a owl:Class ;
+    rdfs:subClassOf :residual_måling ,
+        [ a owl:Restriction ;
+          owl:onProperty :er_gyldig ;
+          owl:hasValue "true"^^xsd:boolean ] ;
+    rdfs:label "Gyldig residual måling"@no .
+
+:ugyldig_residual a owl:Class ;
+    rdfs:subClassOf :residual_måling ,
+        [ a owl:Restriction ;
+          owl:onProperty :er_gyldig ;
+          owl:hasValue "false"^^xsd:boolean ] ;
+    rdfs:label "Ugyldig residual måling"@no .
+
+:avvikende_residual a owl:Class ;
+    rdfs:subClassOf :residual_måling ,
+        [ a owl:Restriction ;
+          owl:onProperty :har_avvik ;
+          owl:hasValue "true"^^xsd:boolean ] ;
+    rdfs:label "Avvikende residual måling"@no .
+
+:negativt_avvik_residual a owl:Class ;
+    rdfs:subClassOf :avvikende_residual ;
+    rdfs:label "Negativt avvik residual måling"@no ;
+    skos:definition "Residual måling som indikerer underprestasjon."@no .
+
+:positivt_avvik_residual a owl:Class ;
+    rdfs:subClassOf :avvikende_residual ;
+    rdfs:label "Positivt avvik residual måling"@no ;
+    skos:definition "Residual måling som indikerer overprestasjon."@no .
+
+##################################
+# Subklasser måleenhet
+##################################
+
+:Wattime a owl:Class ;
+    rdfs:subClassOf :Måleenhet ,
+        [ a owl:Restriction ;
+          owl:onProperty :omregning_Wh ;
+          owl:hasValue "1"^^xsd:integer ] ;
+    rdfs:label "Wh"@no .
+
+:Kilowattime a owl:Class ;
+    rdfs:subClassOf :Wattime ,
+        [ a owl:Restriction ;
+          owl:onProperty :omregning_Wh ;
+          owl:hasValue "1000"^^xsd:integer ] ;
+    rdfs:label "kWh"@no .
+
+:Megawattime a owl:Class ;
+    rdfs:subClassOf :Wattime ,
+        [ a owl:Restriction ;
+          owl:onProperty :omregning_Wh ;
+          owl:hasValue "1000000"^^xsd:integer ] ;
+    rdfs:label "MWh"@no .
+
+:GigaWattime a owl:Class ;
+    rdfs:subClassOf :Wattime ,
+        [ a owl:Restriction ;
+          owl:onProperty :omregning_Wh ;
+          owl:hasValue "1000000000"^^xsd:integer ] ;
+    rdfs:label "GWh"@no .
+
+:TeraWattime a owl:Class ;
+    rdfs:subClassOf :Wattime ,
+        [ a owl:Restriction ;
+          owl:onProperty :omregning_Wh ;
+          owl:hasValue "1000000000000"^^xsd:integer ] ;
+    rdfs:label "TWh"@no .
+
+####################################
+# Object Properties
+####################################
+
+# KRAV 1: 1-til-n / n-til-1 relasjoner. 
+# :tilhører_kraftverk er FunctionalProperty (Mange målinger kan kun tilhøre ÉT kraftverk -> n-til-1).
+# :har_måling er InverseFunctionalProperty (Inverse relasjon -> 1-til-n).
+
+:tilhører_kraftverk a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "tilhører kraftverk"@no ;
+    owl:inverseOf :har_måling ;
+    rdfs:domain :Måling ;
+    rdfs:range :Kraftverk .
+
+:har_måling a owl:ObjectProperty , owl:InverseFunctionalProperty ;
+    rdfs:label "har måling"@no ;
+    owl:inverseOf :tilhører_kraftverk ;
+    rdfs:domain :Kraftverk ;
+    rdfs:range :Måling .
+
+:har_lokasjon a owl:ObjectProperty ;
+    rdfs:label "har lokasjon"@no ;
+    rdfs:domain :Kraftverk ;
+    rdfs:range :Lokasjon .
+
+# Invers relasjon opprettet for KRAV 4 (Objekt-kardinalitet på Lokasjon)
+:er_lokasjon_for a owl:ObjectProperty ;
+    rdfs:label "er lokasjon for"@no ;
+    owl:inverseOf :har_lokasjon ;
+    rdfs:domain :Lokasjon ;
+    rdfs:range :Kraftverk .
+
+:har_energikilde a owl:ObjectProperty ;
+    rdfs:label "har energikilde"@no ;
+    rdfs:domain :Kraftverk ;
+    rdfs:range :Energikilde .
+
+:måles_med a owl:ObjectProperty ;
+    rdfs:label "måles med"@no ;
+    rdfs:domain :Måling ;
+    rdfs:range :Måleenhet .
+
+:har_forventet_måling a owl:ObjectProperty ;
+    rdfs:label "har forventet måling"@no ;
+    rdfs:domain :empirisk_måling ;
+    rdfs:range :forventet_måling .
+
+:har_empirisk_måling a owl:ObjectProperty ;
+    rdfs:label "har empirisk måling"@no ;
+    owl:inverseOf :har_forventet_måling ;
+    rdfs:domain :forventet_måling ;
+    rdfs:range :empirisk_måling .
+
+:har_residual_måling a owl:ObjectProperty ;
+    rdfs:label "har residual måling"@no ;
+    rdfs:domain :empirisk_måling ;
+    rdfs:range :residual_måling .
+
+:har_tidsperiode a owl:ObjectProperty ;
+    rdfs:domain :Måling ;
+    rdfs:range :Tidsperiode .
+
+####################################
+# Datatype Properties
+####################################
+
+# KRAV 5: Unik Datatype Property (brukes sammen med owl:hasKey på :Kraftverk)
+:identifikator a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "identifikator"@no ;
+    rdfs:domain :Kraftverk ;
+    rdfs:range xsd:string .
+
+:lokasjonsnavn a owl:DatatypeProperty ;
+    rdfs:label "lokasjonsnavn"@no ;
+    rdfs:domain :Lokasjon ;
+    rdfs:range xsd:string .
+
+:kildenavn a owl:DatatypeProperty ;
+    rdfs:label "kildenavn"@no ;
+    rdfs:domain :Energikilde ;
+    rdfs:range xsd:string .
+
+:starttidspunkt a owl:DatatypeProperty ;
+    rdfs:label "starttidspunkt"@no ;
+    rdfs:domain :Tidsperiode ;
+    rdfs:range xsd:dateTime .
+
+:målt_verdi a owl:DatatypeProperty ;
+    rdfs:label "målt verdi"@no ;
+    rdfs:domain :Måling ;
+    rdfs:range xsd:decimal .
+
+:er_gyldig a owl:DatatypeProperty ;
+    rdfs:label "er gyldig"@no ;
+    rdfs:domain :Måling ;
+    rdfs:range xsd:boolean .
+
+:har_avvik a owl:DatatypeProperty ;
+    rdfs:label "har avvik"@no ;
+    rdfs:domain :residual_måling ;
+    rdfs:range xsd:boolean .
+
+:avvik_verdi a owl:DatatypeProperty ;
+    rdfs:label "avvik verdi"@no ;
+    rdfs:domain :residual_måling ;
+    rdfs:range xsd:decimal .
+
+:tidspunkt a owl:DatatypeProperty ;
+    rdfs:label "tidspunkt"@no ;
+    rdfs:domain :Måling ;
+    rdfs:range xsd:dateTime .
+
+:usikkerhets_margin a owl:DatatypeProperty ;
+    rdfs:label "usikkerhetsmargin (+/-)"@no ;
+    rdfs:domain :Måling ;
+    rdfs:range xsd:decimal .
+
+:omregning_Wh a owl:DatatypeProperty ;
+    rdfs:label "omregning til Wh"@no ;
+    skos:definition "Faktoren man ganger med for å regne måleenhet om til wattimer"@no ;
+    rdfs:domain :Måleenhet ;
+    rdfs:range xsd:integer .

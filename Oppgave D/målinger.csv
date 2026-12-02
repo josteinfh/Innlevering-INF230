@@ -1,0 +1,7 @@
+navn,kraftverk_id,kategori,målt_verdi,er_gyldig,tidspunkt,periode,usikkerhets_margin,måleenhet,har_avvik,avvik_verdi
+Alta Vannkraftverk,KRAFT-001,Empirisk,450.5,true,2026-03-01,q1_2026,2.5,Mwh,,
+Alta Vannkraftverk,KRAFT-001,Forventet,600.0,true,2026-03-01,q1_2026,2.5,Mwh,,
+Alta Vannkraftverk,KRAFT-001,Residual,-149.5,true,2026-03-01,q1_2026,2.5,Mwh,true,-149.5
+Smøla Vindkraftverk,KRAFT-002,Empirisk,120.0,true,2026-03-01,q1_2026,1.0,Mwh,,
+Smøla Vindkraftverk,KRAFT-002,Forventet,120.0,true,2026-03-01,q1_2026,1.0,Mwh,,
+Smøla Vindkraftverk,KRAFT-002,Residual,0.0,true,2026-03-01,q1_2026,1.0,Mwh,false,0.0

@@ -1,0 +1,12 @@
+PREFIX ex:  <http://example.org/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?time ?coaches
+WHERE {
+  ?togtur a ex:Togtur ;
+          ex:harEndestasjon ex:stabekkStasjon ;
+          ex:slutttid ?time ;
+          ex:kjoeresAv ?tog .
+  
+  ?tog ex:antallVogner ?coaches .
+}

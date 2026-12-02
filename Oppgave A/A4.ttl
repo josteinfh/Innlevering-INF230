@@ -1,0 +1,60 @@
+@prefix ex:   <http://example.org/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# -----------------------------------------------------------------
+# Egenskaper (Etablerer rdfs:subPropertyOf og owl:inverseOf)
+# -----------------------------------------------------------------
+
+ex:gjoerBrukAv a owl:ObjectProperty .
+
+ex:kjoeresAv a owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:gjoerBrukAv ;
+    owl:inverseOf ex:kjoerer .
+
+ex:kjoerer a owl:ObjectProperty .
+
+ex:harStartstasjon a owl:ObjectProperty .
+ex:harEndestasjon a owl:ObjectProperty .
+
+# -----------------------------------------------------------------
+# Klasser og regler (A.4-aksiomer)
+# -----------------------------------------------------------------
+
+ex:Tjeneste a owl:Class .
+ex:Driftsutstyr a owl:Class .
+ex:Togstasjon a owl:Class .
+ex:Tog a owl:Class ;
+    rdfs:subClassOf ex:Driftsutstyr .
+
+# Regel 1 & 2: Togtur-restriksjoner
+ex:Togtur a owl:Class ;
+    rdfs:subClassOf ex:Tjeneste ,
+        # 1. Togturer kjøres av tog (minst ett tog)
+        [ a owl:Restriction ;
+          owl:onProperty ex:kjoeresAv ;
+          owl:someValuesFrom ex:Tog
+        ] ,
+        # 2. Hver togtur har et start- og endepunkt (eksakt 1 av hver)
+        [ a owl:Restriction ;
+          owl:onProperty ex:harStartstasjon ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger
+        ] ,
+        [ a owl:Restriction ;
+          owl:onProperty ex:harEndestasjon ;
+          owl:cardinality "1"^^xsd:nonNegativeInteger
+        ] .
+
+# Regel 3: Dersom noe driftsutstyr kjører en togtur, så er det et tog
+# (Snittet av Driftsutstyr og det som kjører minst én Togtur er en subklasse av Tog)
+[ a owl:Class ;
+  owl:intersectionOf (
+    ex:Driftsutstyr
+    [ a owl:Restriction ;
+      owl:onProperty ex:kjoerer ;
+      owl:someValuesFrom ex:Togtur
+    ]
+  )
+] rdfs:subClassOf ex:Tog .

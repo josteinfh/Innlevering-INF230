@@ -1,0 +1,144 @@
+
+{
+  "@context": {
+    "@vocab": "https://www.oppgaveB_ontology.com/",
+    "data": "https://www.oppgaveB_ontology.com/data/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    
+    "kildenavn": { "@type": "xsd:string" },
+    "lokasjonsnavn": { "@type": "xsd:string" },
+    "omregning_Wh": { "@type": "xsd:integer" },
+    "starttidspunkt": { "@type": "xsd:dateTime" },
+    "identifikator": { "@type": "xsd:string" },
+    "målt_verdi": { "@type": "xsd:decimal" },
+    "avvik_verdi": { "@type": "xsd:decimal" },
+    "usikkerhets_margin": { "@type": "xsd:decimal" },
+    "er_gyldig": { "@type": "xsd:boolean" },
+    "har_avvik": { "@type": "xsd:boolean" },
+    "tidspunkt": { "@type": "xsd:dateTime" },
+    
+    "har_energikilde": { "@type": "@id" },
+    "har_lokasjon": { "@type": "@id" },
+    "har_måling": { "@type": "@id" },
+    "tilhører_kraftverk": { "@type": "@id" },
+    "måles_med": { "@type": "@id" },
+    "har_tidsperiode": { "@type": "@id" },
+    "har_forventet_måling": { "@type": "@id" },
+    "har_empirisk_måling": { "@type": "@id" },
+    "har_residual_måling": { "@type": "@id" }
+  },
+  "@graph": [
+    {
+      "@id": "data:VannKilde_1",
+      "@type": "Vann",
+      "kildenavn": "Ferskvann fra magasinsjø"
+    },
+    {
+      "@id": "data:VindKilde_1",
+      "@type": "Vind",
+      "kildenavn": "Kystvind"
+    },
+    {
+      "@id": "data:Lokasjon_Sør",
+      "@type": "Sør",
+      "lokasjonsnavn": "Sør-Norge (NO2)"
+    },
+    {
+      "@id": "data:Lokasjon_Nord",
+      "@type": "Nord",
+      "lokasjonsnavn": "Nord-Norge (NO4)"
+    },
+    {
+      "@id": "data:MWh_Enhet",
+      "@type": "Megawattime",
+      "omregning_Wh": 1000000
+    },
+    {
+      "@id": "data:Periode_Q1_2026",
+      "@type": "Tidsperiode",
+      "starttidspunkt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "@id": "data:AltaVannkraftverk",
+      "@type": "Vannkraftverk",
+      "identifikator": "KRAFT-001",
+      "har_energikilde": "data:VannKilde_1",
+      "har_lokasjon": "data:Lokasjon_Nord",
+      "har_måling": "data:EmpiriskMåling_1"
+    },
+    {
+      "@id": "data:SmølaVindpark",
+      "@type": "Vindkraftverk",
+      "identifikator": "KRAFT-002",
+      "har_energikilde": "data:VindKilde_1",
+      "har_lokasjon": "data:Lokasjon_Sør",
+      "har_måling": "data:EmpiriskMåling_2"
+    },
+    {
+      "@id": "data:EmpiriskMåling_1",
+      "@type": "gyldig_empirisk",
+      "målt_verdi": 450.5,
+      "er_gyldig": true,
+      "tidspunkt": "2026-03-01T12:00:00Z",
+      "usikkerhets_margin": 2.5,
+      "tilhører_kraftverk": "data:AltaVannkraftverk",
+      "måles_med": "data:MWh_Enhet",
+      "har_tidsperiode": "data:Periode_Q1_2026",
+      "har_forventet_måling": "data:ForventetMåling_1",
+      "har_residual_måling": "data:ResidualMåling_1"
+    },
+    {
+      "@id": "data:ForventetMåling_1",
+      "@type": "forventet_måling",
+      "målt_verdi": 600.0,
+      "er_gyldig": true,
+      "tidspunkt": "2026-03-01T12:00:00Z",
+      "tilhører_kraftverk": "data:AltaVannkraftverk",
+      "måles_med": "data:MWh_Enhet",
+      "har_empirisk_måling": "data:EmpiriskMåling_1"
+    },
+    {
+      "@id": "data:ResidualMåling_1",
+      "@type": "negativt_avvik_residual",
+      "målt_verdi": -149.5,
+      "avvik_verdi": -149.5,
+      "er_gyldig": true,
+      "har_avvik": true,
+      "tidspunkt": "2026-03-01T12:00:00Z",
+      "tilhører_kraftverk": "data:AltaVannkraftverk",
+      "måles_med": "data:MWh_Enhet"
+    },
+    {
+      "@id": "data:EmpiriskMåling_2",
+      "@type": "gyldig_empirisk",
+      "målt_verdi": 120.0,
+      "er_gyldig": true,
+      "tidspunkt": "2026-03-01T12:00:00Z",
+      "usikkerhets_margin": 1.0,
+      "tilhører_kraftverk": "data:SmølaVindpark",
+      "måles_med": "data:MWh_Enhet",
+      "har_tidsperiode": "data:Periode_Q1_2026",
+      "har_residual_måling": "data:ResidualMåling_2"
+    },
+    {
+      "@id": "data:ForventetMåling_2",
+      "@type": "forventet_måling",
+      "målt_verdi": 120.0,
+      "er_gyldig": true,
+      "tidspunkt": "2026-03-01T12:00:00Z",
+      "tilhører_kraftverk": "data:SmølaVindpark",
+      "måles_med": "data:MWh_Enhet",
+      "har_empirisk_måling": "data:EmpiriskMåling_2"
+    },
+    {
+      "@id": "data:ResidualMåling_2",
+      "@type": "gyldig_residual",
+      "målt_verdi": 0.0,
+      "avvik_verdi": 0.0,
+      "er_gyldig": true,
+      "har_avvik": false,
+      "tidspunkt": "2026-03-01T12:00:00Z",
+      "tilhører_kraftverk": "data:SmølaVindpark"
+    }
+  ]
+}

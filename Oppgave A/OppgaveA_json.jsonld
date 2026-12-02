@@ -1,0 +1,55 @@
+{
+  "@context": {
+    "ex": "http://example.org/transport#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "harStartstasjon": {
+      "@id": "ex:harStartstasjon",
+      "@type": "@id"
+    },
+    "harEndestasjon": {
+      "@id": "ex:harEndestasjon",
+      "@type": "@id"
+    },
+    "kjoeresAv": {
+      "@id": "ex:kjoeresAv",
+      "@type": "@id"
+    },
+    "avgangstid": {
+      "@id": "ex:avgangstid",
+      "@type": "xsd:dateTime"
+    },
+    "ankomsttid": {
+      "@id": "ex:ankomsttid",
+      "@type": "xsd:dateTime"
+    },
+    "antallVogner": {
+      "@id": "ex:antallVogner",
+      "@type": "xsd:integer"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "ex:Moss",
+      "@type": "ex:Togstasjon"
+    },
+    {
+      "@id": "ex:Stabekk",
+      "@type": "ex:Togstasjon"
+    },
+    {
+      "@id": "ex:Tog_101",
+      "@type": "ex:Tog",
+      "antallVogner": 8
+    },
+    {
+      "@id": "ex:Togtur_Moss_Stabekk_1",
+      "@type": "ex:Togtur",
+      "harStartstasjon": "ex:Moss",
+      "harEndestasjon": "ex:Stabekk",
+      "avgangstid": "2026-09-16T09:54:00",
+      "ankomsttid": "2026-09-16T10:49:00",
+      "kjoeresAv": "ex:Tog_101"
+    }
+  ]
+}

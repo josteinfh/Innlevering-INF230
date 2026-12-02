@@ -1,0 +1,66 @@
+@prefix ex:  <http://example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# -----------------------------------------------------------------
+# Individ-egenskaper (Datatype-egenskaper for tid og vogner)
+# -----------------------------------------------------------------
+
+ex:starttid a owl:DatatypeProperty ;
+    rdfs:label "starttid"@no ;
+    rdfs:domain ex:Togtur ;
+    rdfs:range xsd:dateTime .
+
+ex:slutttid a owl:DatatypeProperty ;
+    rdfs:label "slutttid"@no ;
+    rdfs:domain ex:Togtur ;
+    rdfs:range xsd:dateTime .
+
+ex:antallVogner a owl:DatatypeProperty ;
+    rdfs:label "antall vogner"@no ;
+    rdfs:domain ex:Tog ;
+    rdfs:range xsd:integer .
+
+# -----------------------------------------------------------------
+# A-Boks Individer
+# -----------------------------------------------------------------
+
+# Togstasjoner
+ex:mossStasjon a owl:NamedIndividual , ex:Togstasjon ;
+    rdfs:label "Moss stasjon"@no .
+
+ex:stabekkStasjon a owl:NamedIndividual , ex:Togstasjon ;
+    rdfs:label "Stabekk stasjon"@no .
+
+# Tog
+ex:tog123 a owl:NamedIndividual , ex:Tog ;
+    rdfs:label "Tog sett 123"@no ;
+    ex:antallVogner 8 .
+
+# Togtur
+ex:togturMossStabekk1 a owl:NamedIndividual , ex:Togtur ;
+    rdfs:label "Togtur Moss - Stabekk"@no ;
+    ex:harStartstasjon ex:mossStasjon ;
+    ex:harEndestasjon ex:stabekkStasjon ;
+    ex:kjoeresAv ex:tog123 ;
+    ex:starttid "2026-09-16T09:54:00"^^xsd:dateTime ;
+    ex:slutttid "2026-09-16T10:49:00"^^xsd:dateTime .
+
+    
+    # Stasjon
+ex:aasStasjon a owl:NamedIndividual , ex:Togstasjon ;
+    rdfs:label "Ås stasjon"@no .
+
+# Stopp-hendelse
+ex:stoppAas1 a owl:NamedIndividual , ex:Stopp ;
+    ex:paaStasjon ex:aasStasjon ;
+    ex:ankomsttid "2026-09-16T10:12:00"^^xsd:dateTime ;
+    ex:avgangstid "2026-09-16T10:13:00"^^xsd:dateTime .
+
+# Togtur utvidet med stoppet
+ex:togturMossStabekk1 a owl:NamedIndividual , ex:Togtur ;
+    ex:harStartstasjon ex:mossStasjon ;
+    ex:harEndestasjon ex:stabekkStasjon ;
+    ex:harStopp ex:stoppAas1 .

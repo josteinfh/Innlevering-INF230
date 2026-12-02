@@ -1,0 +1,163 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="ontology-er" name="Ontologi ER Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Entiteter -->
+        <mxCell id="Kraftverk" value="&lt;b&gt;Kraftverk&lt;/b&gt;" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;fillColor=#e1d5e7;strokeColor=#9673a6;collapsible=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Kraftverk_PK" value="+ identifikator (PK)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;fontStyle=4;" vertex="1" parent="Kraftverk">
+          <mxGeometry y="30" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Maling" value="&lt;b&gt;Måling&lt;/b&gt;" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;fillColor=#dae8fc;strokeColor=#6c8ebf;collapsible=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="440" y="480" width="160" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Maling_1" value="+ målt_verdi : decimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Maling">
+          <mxGeometry y="30" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="Maling_2" value="+ tidspunkt : dateTime" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Maling">
+          <mxGeometry y="54" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="Maling_3" value="+ er_gyldig : boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Maling">
+          <mxGeometry y="78" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="Maling_4" value="+ usikkerhets_margin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Maling">
+          <mxGeometry y="102" width="160" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="Maling_5" value="+ avvik_verdi : decimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Maling">
+          <mxGeometry y="126" width="160" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Lokasjon" value="&lt;b&gt;Lokasjon&lt;/b&gt;" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;fillColor=#d5e8d4;strokeColor=#82b366;collapsible=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Lokasjon_1" value="+ lokasjonsnavn : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Lokasjon">
+          <mxGeometry y="30" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Energikilde" value="&lt;b&gt;Energikilde&lt;/b&gt;" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;fillColor=#ffe6cc;strokeColor=#d79b00;collapsible=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="240" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Energikilde_1" value="+ kildenavn : string" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Energikilde">
+          <mxGeometry y="30" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Maleenhet" value="&lt;b&gt;Måleenhet&lt;/b&gt;" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;fillColor=#fff2cc;strokeColor=#d6b656;collapsible=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="525" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Maleenhet_1" value="+ omregning_Wh : int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Maleenhet">
+          <mxGeometry y="30" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="Tidsperiode" value="&lt;b&gt;Tidsperiode&lt;/b&gt;" style="swimlane;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;fillColor=#f8cecc;strokeColor=#b85450;collapsible=0;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="525" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Tidsperiode_1" value="+ starttidspunkt" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="Tidsperiode">
+          <mxGeometry y="30" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Diamanter (Relasjoner) -->
+        <mxCell id="rel_lokasjon" value="har_lokasjon" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="310" y="235" width="100" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_kilde" value="har_energikilde" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="630" y="235" width="100" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_maling" value="har_måling /&lt;br&gt;tilhører_kraftverk" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="450" y="350" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_enhet" value="måles_med" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="340" y="520" width="80" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rel_tid" value="har_tidsperiode" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="620" y="520" width="80" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Koblinger med kardinaliteter -->
+        <!-- Kraftverk - Lokasjon -->
+        <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="Kraftverk" target="rel_lokasjon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge1">
+          <mxGeometry x="-0.3" relative="1" as="geometry"><mxPoint x="-5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rel_lokasjon" target="Lokasjon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge2">
+          <mxGeometry x="0.3" relative="1" as="geometry"><mxPoint x="5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- Kraftverk - Energikilde -->
+        <mxCell id="edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="Kraftverk" target="rel_kilde">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label3" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge3">
+          <mxGeometry x="-0.3" relative="1" as="geometry"><mxPoint x="5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rel_kilde" target="Energikilde">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label4" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge4">
+          <mxGeometry x="0.3" relative="1" as="geometry"><mxPoint x="-5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- Kraftverk - Måling -->
+        <mxCell id="edge5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="Kraftverk" target="rel_maling">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label5" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge5">
+          <mxGeometry x="-0.3" relative="1" as="geometry"><mxPoint x="10" y="0" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="rel_maling" target="Maling">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label6" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge6">
+          <mxGeometry x="0.3" relative="1" as="geometry"><mxPoint x="10" y="0" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- Måling - Måleenhet -->
+        <mxCell id="edge7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="Maling" target="rel_enhet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label7" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge7">
+          <mxGeometry x="-0.3" relative="1" as="geometry"><mxPoint x="-5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rel_enhet" target="Maleenhet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label8" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge8">
+          <mxGeometry x="0.3" relative="1" as="geometry"><mxPoint x="5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- Måling - Tidsperiode -->
+        <mxCell id="edge9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="Maling" target="rel_tid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label9" value="N" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge9">
+          <mxGeometry x="-0.3" relative="1" as="geometry"><mxPoint x="5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="rel_tid" target="Tidsperiode">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label10" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" vertex="1" connectable="0" parent="edge10">
+          <mxGeometry x="0.3" relative="1" as="geometry"><mxPoint x="-5" y="-10" as="offset" /></mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,18 @@
+PREFIX ex: <http://example.org/transport#>
+
+SELECT ?stoppTid ?endestasjon
+WHERE {
+  {
+    # Tilfelle 1: Stasjonen er startstasjon
+    ?togtur ex:harStartstasjon ex:AasStasjon ;
+            ex:avgangstid ?stoppTid ;
+            ex:harEndestasjon ?endestasjon .
+  }
+  UNION
+  {
+    # Tilfelle 2: Stasjonen er endestasjon
+    ?togtur ex:harEndestasjon ex:AasStasjon ;
+            ex:ankomsttid ?stoppTid ;
+            ex:harEndestasjon ?endestasjon .
+  }
+}

@@ -1,0 +1,157 @@
+
+# GRUPPEMEDLEMMER: JOSTEIN HODNE, SATHUSAN SIVASUTHAN, JONAS LESUND, MIRZA ANDJELIC
+
+
+# Forklaring av oppgaven:
+
+# Steg 1: Definisjon av ontologi og vokabular (A1)
+# - Definerte domene-prefikser (ex, rdfs, owl, xsd, skos).
+# - Etablerte 'gjoerBrukAv' (domain: Tjeneste, range: Driftsutstyr).
+# - Etablerte 'kjoeresAv' som en rdfs:subPropertyOf 'gjoerBrukAv'.
+# - Satte opp at Togtur rdfs:subClassOf Tjeneste, og Tog rdfs:subClassOf Driftsutstyr.
+#
+# Steg 2: Modellering av ABox (A2)
+# - Definerte de eksplisitte individene uten blanke noder:
+# - ex:Moss og ex:Stabekk som type ex:Togstasjon.
+# - ex:Tog_101 med ex:antallVogner "8"^^xsd:integer.
+# - ex:Togtur_Moss_Stabekk_1 med datoer i xsd:dateTime-format.
+#
+# Steg 3: OWL-restriksjoner og regler (A4)
+# - La til owl:Restriction på Togtur for at den må kjøres av minst ett tog (owl:someValuesFrom).
+# - Modellert at hver togtur må ha eksakt 1 start- og endestasjon (owl:cardinality "1").
+# - Definerte en kompleks OWL-klasse ved hjelp av owl:intersectionOf som sier at
+#   snittet mellom Driftsutstyr og det som kjører en togtur er en subklasse av Tog.
+# - La til inverse relasjoner (owl:inverseOf) mellom 'kjoeresAv' og 'kjoerer'.
+#
+# Steg 4: Begrepsdefinisjoner og SKOS (A6)
+# - Formulerte aristoteliske genus-differentia-definisjoner for tre sentrale begreper:
+#   1. Togtur: Genus = Tjeneste, Differentia = Jernbanetransport mellom stasjoner.
+#   2. Tog: Genus = Driftsutstyr, Differentia = Sammenkoblede vogner med lokomotiv.
+#   3. Togstasjon: Genus = Driftsutstyr, Differentia = Stoppested for på-/avstigning.
+# - La til skos:definition på norsk på de respektive klassene.
+
+
+@prefix ex: <http://example.org/transport#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<http://example.org/transport> rdf:type owl:Ontology .
+
+
+#   Definisjon av egenskaper (A1, A4)
+
+
+# A.1: "gjøre bruk av" har domene Tjeneste og kodomene Driftsutstyr
+ex:gjoerBrukAv rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Tjeneste ;
+    rdfs:range ex:Driftsutstyr .
+
+# A.1 & A.4: "kjøres av" er mer spesifikk enn "gjøre bruk av" og er invers av "kjører"
+ex:kjoeresAv rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf ex:gjoerBrukAv ;
+    owl:inverseOf ex:kjoerer .
+
+ex:kjoerer rdf:type owl:ObjectProperty ;
+    owl:inverseOf ex:kjoeresAv .
+
+ex:harStartstasjon rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Togtur ;
+    rdfs:range ex:Togstasjon .
+
+ex:harEndestasjon rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:Togtur ;
+    rdfs:range ex:Togstasjon .
+
+# Datatype properties for tidspunkter og egenskaper
+ex:avgangstid rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Togtur ;
+    rdfs:range xsd:dateTime .
+
+ex:ankomsttid rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Togtur ;
+    rdfs:range xsd:dateTime .
+
+ex:antallVogner rdf:type owl:DatatypeProperty ;
+    rdfs:domain ex:Tog ;
+    rdfs:range xsd:integer .
+
+
+#    Klasser og aksiomer (A1, A4, A6)
+
+
+ex:Tjeneste rdf:type owl:Class .
+
+ex:Driftsutstyr rdf:type owl:Class .
+
+ex:Togstasjon rdf:type owl:Class ;
+    rdfs:subClassOf ex:Driftsutstyr ;
+    skos:definition "En togstasjon er et driftsutstyr (genus) som fungerer som et fast satt stoppested for på- og avstigning på jernbanenettet (differentia)."@no .
+
+# A1 & A6: Togtur er en type Tjeneste
+ex:Togtur rdf:type owl:Class ;
+    rdfs:subClassOf ex:Tjeneste ;
+    # A1: Start- og endestasjonen må være togstasjoner
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty ex:harStartstasjon ;
+        owl:allValuesFrom ex:Togstasjon
+    ] ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty ex:harEndestasjon ;
+        owl:allValuesFrom ex:Togstasjon
+    ] ;
+    # A4: Togturer kjøres av tog (minst ett tog)
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty ex:kjoeresAv ;
+        owl:someValuesFrom ex:Tog
+    ] ;
+    # A4: Hver togtur har et start- og endepunkt (eksakt 1 av hver)
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty ex:harStartstasjon ;
+        owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty ex:harEndestasjon ;
+        owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] ;
+    skos:definition "En togtur er en tjeneste (genus) som innebærer passasjer- eller godstransport på jernbane mellom definerte stasjoner (differentia)."@no .
+
+# A1 & A6: Tog er en type Driftsutstyr
+ex:Tog rdf:type owl:Class ;
+    rdfs:subClassOf ex:Driftsutstyr ;
+    skos:definition "Et tog er et driftsutstyr (genus) bestående av sammenkoblede jernbanevogner drevet av et lokomotiv eller motorvogn (differentia)."@no .
+
+# A4: Dersom noe driftsutstyr kjører en togtur, så er det et tog.
+[ rdf:type owl:Class ;
+  owl:intersectionOf (
+    ex:Driftsutstyr
+    [ rdf:type owl:Restriction ;
+      owl:onProperty ex:kjoerer ;
+      owl:someValuesFrom ex:Togtur
+    ]
+  )
+] rdfs:subClassOf ex:Tog .
+
+
+#    ABox 
+
+
+ex:Moss rdf:type ex:Togstasjon .
+ex:Stabekk rdf:type ex:Togstasjon .
+
+ex:Tog_101 rdf:type ex:Tog ;
+    ex:antallVogner 8 .
+
+ex:Togtur_Moss_Stabekk_1 rdf:type ex:Togtur ;
+    ex:harStartstasjon ex:Moss ;
+    ex:harEndestasjon ex:Stabekk ;
+    ex:avgangstid "2026-09-16T09:54:00"^^xsd:dateTime ;
+    ex:ankomsttid "2026-09-16T10:49:00"^^xsd:dateTime ;
+    ex:kjoeresAv ex:Tog_101 .

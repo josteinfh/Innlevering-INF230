@@ -1,0 +1,43 @@
+{
+  "@context": {
+    "ex": "http://example.org/ontology#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "label": { "@id": "rdfs:label", "@language": "no" },
+    "harStartstasjon": { "@id": "ex:harStartstasjon", "@type": "@id" },
+    "harEndestasjon": { "@id": "ex:harEndestasjon", "@type": "@id" },
+    "kjoeresAv": { "@id": "ex:kjoeresAv", "@type": "@id" },
+    "starttid": { "@id": "ex:starttid", "@type": "xsd:dateTime" },
+    "slutttid": { "@id": "ex:slutttid", "@type": "xsd:dateTime" },
+    "antallVogner": { "@id": "ex:antallVogner", "@type": "xsd:integer" }
+  },
+  "@graph": [
+    {
+      "@id": "ex:mossStasjon",
+      "@type": ["owl:NamedIndividual", "ex:Togstasjon"],
+      "label": "Moss stasjon"
+    },
+    {
+      "@id": "ex:stabekkStasjon",
+      "@type": ["owl:NamedIndividual", "ex:Togstasjon"],
+      "label": "Stabekk stasjon"
+    },
+    {
+      "@id": "ex:tog123",
+      "@type": ["owl:NamedIndividual", "ex:Tog"],
+      "label": "Tog sett 123",
+      "antallVogner": 8
+    },
+    {
+      "@id": "ex:togturMossStabekk1",
+      "@type": ["owl:NamedIndividual", "ex:Togtur"],
+      "label": "Togtur Moss - Stabekk",
+      "harStartstasjon": "ex:mossStasjon",
+      "harEndestasjon": "ex:stabekkStasjon",
+      "kjoeresAv": "ex:tog123",
+      "starttid": "2026-09-16T09:54:00",
+      "slutttid": "2026-09-16T10:49:00"
+    }
+  ]
+}
