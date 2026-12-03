@@ -10,7 +10,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 #################################################################
-ONTOLOGI/TBOKS
+# ONTOLOGI/TBOKS
 #################################################################
 
 <https://www.oppgaveB_ontology.com/>
@@ -337,6 +337,11 @@ ONTOLOGI/TBOKS
     rdfs:domain :Lokasjon ;
     rdfs:range xsd:string .
 
+:kildeType a owl:DatatypeProperty ;
+    rdfs:label "kildetype"@no ;
+    rdfs:domain :Energikilde ;
+    rdfs:range xsd:string.
+
 :kildenavn a owl:DatatypeProperty ;
     rdfs:label "kildenavn"@no ;
     rdfs:domain :Energikilde ;
@@ -385,7 +390,7 @@ ONTOLOGI/TBOKS
 
 
 #################################################################
-KUNNSKAPSGRAF/ABOKS
+# KUNNSKAPSGRAF/ABOKS
 #################################################################
 
 ###  Energikilder 

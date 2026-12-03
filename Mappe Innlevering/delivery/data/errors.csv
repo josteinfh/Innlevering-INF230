@@ -1,0 +1,2 @@
+value_id,error_value_id,acceptance_threshold_id,expanded_uncertainty,error_source
+ErrorSSTOslo,ValueSSTOslo,ValueSSTThreshold,0.42,Stray light from cloud edges

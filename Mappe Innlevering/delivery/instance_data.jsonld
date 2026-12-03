@@ -1,0 +1,262 @@
+{
+  "@context": {
+    "abox": "https://home.bawue.de/~horsch/teaching/inf230/abox/",
+    "ex": "https://home.bawue.de/~horsch/teaching/inf230/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "abox:ErrorSSTOslo",
+      "@type": [
+        "ex:Error",
+        "owl:NamedIndividual"
+      ],
+      "ex:acceptanceThreshold": {
+        "@id": "abox:ValueSSTThreshold"
+      },
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:errorSource": "Stray light from cloud edges",
+      "ex:errorValue": {
+        "@id": "abox:ValueSSTOslo"
+      },
+      "ex:expandedUncertainty": {
+        "@type": "xsd:float",
+        "@value": "0.42"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocOslofjord"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "1.85"
+      },
+      "ex:valueUnit": "K",
+      "rdfs:label": "Sea surface temperature error, Oslofjord"
+    },
+    {
+      "@id": "abox:GTTAndoyaPanel",
+      "@type": [
+        "ex:GroundTruthTarget",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:gttLocation": {
+        "@id": "abox:LocAndoyaCalSite"
+      },
+      "ex:gttName": "Andøya desert radiometric panel",
+      "ex:referenceValue": {
+        "@id": "abox:ValueRefPanelReflectance"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocAndoyaCalSite"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "0.25"
+      },
+      "ex:valueUnit": "1",
+      "rdfs:label": "Andøya desert radiometric panel"
+    },
+    {
+      "@id": "abox:LocAndoyaCalSite",
+      "@type": [
+        "ex:Location",
+        "owl:NamedIndividual"
+      ],
+      "ex:locationID": "LOC-NO-07",
+      "ex:locationName": "Andøya radiometric cal/val site",
+      "rdfs:label": "Andøya radiometric cal/val site"
+    },
+    {
+      "@id": "abox:LocOslofjord",
+      "@type": [
+        "ex:Location",
+        "owl:NamedIndividual"
+      ],
+      "ex:locationID": "LOC-NO-01",
+      "ex:locationName": "Oslofjord",
+      "rdfs:label": "Oslofjord"
+    },
+    {
+      "@id": "abox:SensorSLSTR",
+      "@type": [
+        "ex:Sensor",
+        "owl:NamedIndividual"
+      ],
+      "ex:sensorModel": "SLSTR-A-SN3",
+      "ex:uncertainties": [
+        {
+          "@id": "abox:UncRandomSST"
+        },
+        {
+          "@id": "abox:UncTransmissionSST"
+        }
+      ],
+      "ex:values": [
+        {
+          "@id": "abox:ErrorSSTOslo"
+        },
+        {
+          "@id": "abox:ValueSSTOslo"
+        }
+      ],
+      "rdfs:label": "SLSTR-A on Sentinel-3A"
+    },
+    {
+      "@id": "abox:UncRandomSST",
+      "@type": [
+        "ex:RandomNoise",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:uncertaintyValue": {
+        "@id": "abox:ValueNoiseSigma"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocOslofjord"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "0.35"
+      },
+      "ex:valueUnit": "K",
+      "rdfs:label": "Random noise of the SST readout"
+    },
+    {
+      "@id": "abox:UncTransmissionSST",
+      "@type": [
+        "ex:TransmissionArtifact",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:uncertaintyValue": {
+        "@id": "abox:ValueTransmissionSigma"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocOslofjord"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "0.28"
+      },
+      "ex:valueUnit": "K",
+      "rdfs:label": "Transmission artifact of the SST readout"
+    },
+    {
+      "@id": "abox:ValueNoiseSigma",
+      "@type": [
+        "ex:Value",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocOslofjord"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "0.35"
+      },
+      "ex:valueUnit": "K",
+      "rdfs:label": "Magnitude of the random noise component"
+    },
+    {
+      "@id": "abox:ValueRefPanelReflectance",
+      "@type": [
+        "ex:Value",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocAndoyaCalSite"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "0.248"
+      },
+      "ex:valueUnit": "1",
+      "rdfs:label": "Reference reflectance of the cal/val panel"
+    },
+    {
+      "@id": "abox:ValueSSTOslo",
+      "@type": [
+        "ex:Value",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocOslofjord"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "284.65"
+      },
+      "ex:valueUnit": "K",
+      "rdfs:label": "Sea surface temperature readout, Oslofjord"
+    },
+    {
+      "@id": "abox:ValueSSTThreshold",
+      "@type": [
+        "ex:Value",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocOslofjord"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "1.5"
+      },
+      "ex:valueUnit": "K",
+      "rdfs:label": "Acceptance threshold for the SST error"
+    },
+    {
+      "@id": "abox:ValueTransmissionSigma",
+      "@type": [
+        "ex:Value",
+        "owl:NamedIndividual"
+      ],
+      "ex:coverageFactor": {
+        "@type": "xsd:float",
+        "@value": "2.0"
+      },
+      "ex:valueLocation": {
+        "@id": "abox:LocOslofjord"
+      },
+      "ex:valueQuantity": {
+        "@type": "xsd:decimal",
+        "@value": "0.28"
+      },
+      "ex:valueUnit": "K",
+      "rdfs:label": "Magnitude of the transmission artifact component"
+    }
+  ]
+}

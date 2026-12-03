@@ -1,0 +1,201 @@
+### INF230 portfolio delivery
+#
+### Group: Exam Group 1
+### Member names: Mohammad Hadi Shirzad, Jostein Francesco Hodne, Varnan Thillaimukilan
+#
+# Ontology domain: Uncertainties and errors in physical quantities within Satellite Remote Sensing of the Earth
+#
+# Level structure of the domain
+#
+# Level 1 - top-level concepts
+#   ex:Sensor
+#   ex:Location
+#   ex:Value
+#
+# Level 2 - direct subclasses of ex:Value
+#   ex:Error
+#   ex:UncertaintyComponent
+#   ex:GroundTruthTarget
+#
+# Level 3 - subclasses of ex:UncertaintyComponent
+#   ex:RandomNoise
+#   ex:TransmissionArtifact
+#
+# Classes and properties are grouped by their level in the hierarchy.
+
+@prefix ex:   <https://home.bawue.de/~horsch/teaching/inf230/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ex: a owl:Ontology .
+
+# ===========================================================================
+# LEVEL 1 - top-level concepts
+# ===========================================================================
+
+ex:Sensor a owl:Class ;
+    rdfs:label "Sensor" ;
+    skos:definition "A sensor is a device that observes a physical quantity in the environment." .
+
+ex:Location a owl:Class ;
+    rdfs:label "Location" ;
+    skos:definition "A location is a region of space at which sensor observations are made or ground truth targets are deployed." .
+
+ex:Value a owl:Class ;
+    rdfs:label "Value" ;
+    skos:definition "A value is a record of a physical quantity with a numerical magnitude, a unit, a coverage factor, and a location." .
+
+# ===========================================================================
+# LEVEL 2 - direct subclasses of ex:Value
+# ===========================================================================
+
+# Genus: ex:Value. Differentia: quantifies a deviation from a reference value
+# or an acceptance threshold.
+ex:Error a owl:Class ;
+    rdfs:subClassOf ex:Value ;
+    rdfs:label "Error" ;
+    skos:definition "An error is a value that quantifies the deviation of a sensor observation from its reference value or acceptance threshold." ;
+    rdfs:comment "Genus: ex:Value. Differentia: quantifies a deviation from a reference value or acceptance threshold." .
+
+# Genus: ex:Value. Differentia: quantifies one distinct source of uncertainty.
+ex:UncertaintyComponent a owl:Class ;
+    rdfs:subClassOf ex:Value ;
+    rdfs:label "Uncertainty Component" ;
+    skos:definition "An uncertainty component is a value that quantifies one distinct source of uncertainty in a sensor observation." ;
+    rdfs:comment "Genus: ex:Value. Differentia: quantifies one distinct source of uncertainty in a sensor observation." .
+
+# Genus: ex:Value. Differentia: realised by a deployed reference object and
+# used to calibrate or validate sensor observations.
+ex:GroundTruthTarget a owl:Class ;
+    rdfs:subClassOf ex:Value ;
+    rdfs:label "Ground Truth Target" ;
+    skos:definition "A ground truth target is a value that is realised by a reference object deployed in the field and is used to calibrate or validate sensor observations." ;
+    rdfs:comment "Genus: ex:Value. Differentia: realised by a deployed reference object and used for calibration or validation." .
+
+# ===========================================================================
+# LEVEL 3 - subclasses of ex:UncertaintyComponent
+# ===========================================================================
+
+# Genus: ex:UncertaintyComponent. Differentia: stochastic fluctuations.
+ex:RandomNoise a owl:Class ;
+    rdfs:subClassOf ex:UncertaintyComponent ;
+    rdfs:label "Random Noise" ;
+    skos:definition "Random noise is an uncertainty component that originates from stochastic fluctuations in the measurement process." ;
+    rdfs:comment "Genus: ex:UncertaintyComponent. Differentia: originates from stochastic fluctuations in the measurement process." .
+
+# Genus: ex:UncertaintyComponent. Differentia: signal transmission or
+# processing rather than the observed scene.
+ex:TransmissionArtifact a owl:Class ;
+    rdfs:subClassOf ex:UncertaintyComponent ;
+    rdfs:label "Transmission Artifact" ;
+    skos:definition "A transmission artifact is an uncertainty component that originates from the transmission or processing of the sensor signal rather than from the observed scene." ;
+    rdfs:comment "Genus: ex:UncertaintyComponent. Differentia: originates from signal transmission or processing rather than from the observed scene." .
+
+# ===========================================================================
+# PROPERTIES OF LEVEL 1 CONCEPTS
+# ===========================================================================
+
+# Sensor properties
+ex:sensorModel a owl:DatatypeProperty ;
+    rdfs:domain ex:Sensor ;
+    rdfs:range xsd:string ;
+    skos:definition "The model or serial identifier of the sensor." .
+
+ex:values a owl:ObjectProperty ;
+    rdfs:domain ex:Sensor ;
+    rdfs:range ex:Value ;
+    skos:definition "The values read from the sensor." .
+
+ex:uncertainties a owl:ObjectProperty ;
+    rdfs:domain ex:Sensor ;
+    rdfs:range ex:UncertaintyComponent ;
+    skos:definition "The uncertainty components associated with the sensor." .
+
+# Location properties
+ex:locationID a owl:DatatypeProperty ;
+    rdfs:domain ex:Location ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for a location." .
+
+ex:locationName a owl:DatatypeProperty ;
+    rdfs:domain ex:Location ;
+    rdfs:range xsd:string ;
+    skos:definition "The human-readable name of the location." .
+
+# Value properties
+ex:valueQuantity a owl:DatatypeProperty ;
+    rdfs:domain ex:Value ;
+    rdfs:range xsd:decimal ;
+    skos:definition "The numerical magnitude of the value." .
+
+ex:valueUnit a owl:DatatypeProperty ;
+    rdfs:domain ex:Value ;
+    rdfs:range xsd:string ;
+    skos:definition "The unit in which the value is expressed." .
+
+ex:coverageFactor a owl:DatatypeProperty ;
+    rdfs:domain ex:Value ;
+    rdfs:range xsd:float ;
+    skos:definition "The coverage factor associated with the value." .
+
+ex:valueLocation a owl:ObjectProperty ;
+    rdfs:domain ex:Value ;
+    rdfs:range ex:Location ;
+    skos:definition "The location where the value was measured." .
+
+# ===========================================================================
+# PROPERTIES OF LEVEL 2 CONCEPTS
+# ===========================================================================
+
+# Error properties
+ex:errorValue a owl:ObjectProperty ;
+    rdfs:domain ex:Error ;
+    rdfs:range ex:Value ;
+    skos:definition "The sensor observation whose error is described." .
+
+ex:acceptanceThreshold a owl:ObjectProperty ;
+    rdfs:domain ex:Error ;
+    rdfs:range ex:Value ;
+    skos:definition "The value that limits the error acceptable for the intended use." .
+
+ex:expandedUncertainty a owl:DatatypeProperty ;
+    rdfs:domain ex:Error ;
+    rdfs:range xsd:float ;
+    skos:definition "The expanded uncertainty associated with the error." .
+
+ex:errorSource a owl:DatatypeProperty ;
+    rdfs:domain ex:Error ;
+    rdfs:range xsd:string ;
+    skos:definition "The physical source of the error." .
+
+# UncertaintyComponent properties
+ex:uncertaintyValue a owl:ObjectProperty ;
+    rdfs:domain ex:UncertaintyComponent ;
+    rdfs:range ex:Value ;
+    skos:definition "The value that quantifies the magnitude of the uncertainty component." .
+
+# GroundTruthTarget properties
+ex:referenceValue a owl:ObjectProperty ;
+    rdfs:domain ex:GroundTruthTarget ;
+    rdfs:range ex:Value ;
+    skos:definition "The reference value associated with the ground truth target." .
+
+ex:gttLocation a owl:ObjectProperty ;
+    rdfs:domain ex:GroundTruthTarget ;
+    rdfs:range ex:Location ;
+    skos:definition "The location where the ground truth target is deployed." .
+
+ex:gttName a owl:DatatypeProperty ;
+    rdfs:domain ex:GroundTruthTarget ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the ground truth target." .
+
+# ===========================================================================
+# PROPERTIES OF LEVEL 3 CONCEPTS
+# ===========================================================================
+#
+# ex:RandomNoise and ex:TransmissionArtifact add no properties of their own.
+# They inherit ex:uncertaintyValue from ex:UncertaintyComponent.

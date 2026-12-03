@@ -1,0 +1,10 @@
+value_id,label,value_quantity,value_unit,coverage_factor,location_id
+ValueSSTOslo,"Sea surface temperature readout, Oslofjord",284.65,K,2.0,LocOslofjord
+ValueSSTThreshold,Acceptance threshold for the SST error,1.5,K,2.0,LocOslofjord
+ValueNoiseSigma,Magnitude of the random noise component,0.35,K,2.0,LocOslofjord
+ValueTransmissionSigma,Magnitude of the transmission artifact component,0.28,K,2.0,LocOslofjord
+ValueRefPanelReflectance,Reference reflectance of the cal/val panel,0.248,1,2.0,LocAndoyaCalSite
+ErrorSSTOslo,"Sea surface temperature error, Oslofjord",1.85,K,2.0,LocOslofjord
+UncRandomSST,Random noise of the SST readout,0.35,K,2.0,LocOslofjord
+UncTransmissionSST,Transmission artifact of the SST readout,0.28,K,2.0,LocOslofjord
+GTTAndoyaPanel,Andøya desert radiometric panel,0.25,1,2.0,LocAndoyaCalSite

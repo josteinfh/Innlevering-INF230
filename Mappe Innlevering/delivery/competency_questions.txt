@@ -1,0 +1,6 @@
+1. Which physical error source is attributed to a given sensor error?
+2. What reference value is a given ground truth target calibrated against?
+3. What expanded uncertainty is reported for a given sensor error?
+4. Which sensor observations have an estimated error that exceeds their acceptance threshold?
+5. Which uncertainty components of a given sensor are classified as random noise?
+6. Which uncertainty components of a given sensor are classified as transmission artifacts?

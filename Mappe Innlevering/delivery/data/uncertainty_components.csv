@@ -1,0 +1,3 @@
+value_id,uncertainty_value_id,component_type
+UncRandomSST,ValueNoiseSigma,RandomNoise
+UncTransmissionSST,ValueTransmissionSigma,TransmissionArtifact
